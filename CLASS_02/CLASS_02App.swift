@@ -9,9 +9,14 @@ import SwiftUI
 
 @main
 struct CLASS_02App: App {
+    @StateObject private var store = DeckStore()
+
     var body: some Scene {
-        WindowGroup {
-            ContentView()
+            WindowGroup {
+                NavigationStack {
+                    DeckListView()
+                }
+                .environmentObject(store)
+            }
         }
-    }
 }
